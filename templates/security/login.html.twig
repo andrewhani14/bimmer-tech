@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin sign in{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f5f5f5; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .card { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.08); width: 100%; max-width: 380px; }
+        h1 { font-size: 1.25rem; margin: 0 0 1rem; }
+        label { display: block; font-size: .875rem; margin-bottom: .25rem; color: #333; }
+        input[type="email"], input[type="password"] { width: 100%; padding: .5rem .75rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; margin-bottom: 1rem; }
+        button { width: 100%; padding: .65rem; background: #246574; color: #fff; border: none; border-radius: 4px; font-size: 1rem; cursor: pointer; }
+        button:hover { filter: brightness(1.05); }
+        .error { color: #c00; font-size: .875rem; margin-bottom: 1rem; }
+        p.hint { font-size: .8rem; color: #666; margin-top: 1rem; }
+    </style>
+{% endblock %}
+
+{% block javascripts %}{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1>Admin sign in</h1>
+        {% if error %}
+            <div class="error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+        <form method="post" action="{{ path('login') }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" value="{{ last_username }}" autocomplete="username" required autofocus>
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+            <button type="submit">Sign in</button>
+        </form>
+        <p class="hint">Use the account created with <code>php bin/console app:create-admin</code>.</p>
+    </div>
+{% endblock %}
